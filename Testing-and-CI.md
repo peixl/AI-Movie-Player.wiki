@@ -1,6 +1,6 @@
 # Testing and CI
 
-This page documents the local and GitHub Actions quality gates that keep AI-Movie-Player reliable across platforms.
+This page documents the local and GitHub Actions quality gates that keep AI Movie Player reliable across platforms.
 
 ## Local Checks
 

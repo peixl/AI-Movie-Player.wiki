@@ -1,6 +1,6 @@
 # Security and Privacy
 
-AI-Movie-Player is a local desktop application with optional network integrations.
+AI Movie Player is a local desktop application with optional network integrations.
 
 ## Supported Versions
 

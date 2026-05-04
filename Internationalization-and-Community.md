@@ -1,6 +1,6 @@
 # Internationalization and Community
 
-AI-Movie-Player should be understandable to global developers and useful to viewers with different media-library habits.
+AI Movie Player should be understandable to global developers and useful to viewers with different media-library habits.
 
 ## Documentation Languages
 

@@ -1,6 +1,6 @@
 # Maintainer Handbook
 
-This page captures recurring maintenance routines for AI-Movie-Player.
+This page captures recurring maintenance routines for AI Movie Player.
 
 ## Maintainer Priorities
 

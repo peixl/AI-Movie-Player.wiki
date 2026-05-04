@@ -1,4 +1,4 @@
-# AI-Movie-Player
+# AI Movie Player
 
 - [[Home]]
 - [[Getting Started]]

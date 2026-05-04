@@ -1,6 +1,6 @@
 # AI Provider Setup
 
-AI-Movie-Player uses OpenAI-compatible chat APIs. This keeps the app flexible across cloud providers, local runtimes, and private gateways.
+AI Movie Player uses OpenAI-compatible chat APIs. This keeps the app flexible across cloud providers, local runtimes, and private gateways.
 
 ## Compatibility Contract
 
@@ -46,7 +46,7 @@ Use this when you want a low-friction cloud setup.
 
 Azure deployments often use provider-specific URLs, API versions, and deployment names. Confirm that your configured endpoint exposes an OpenAI-compatible `/chat/completions` route before filing an app bug.
 
-If your Azure setup only exposes native Azure paths, use a gateway or compatibility proxy that accepts the OpenAI-style request shape expected by AI-Movie-Player.
+If your Azure setup only exposes native Azure paths, use a gateway or compatibility proxy that accepts the OpenAI-style request shape expected by AI Movie Player.
 
 ## Ollama
 
@@ -56,7 +56,7 @@ API key: ollama
 Model: a locally available model name
 ```
 
-Before using AI-Movie-Player, verify the model works from Ollama directly:
+Before using AI Movie Player, verify the model works from Ollama directly:
 
 ```bash
 ollama list

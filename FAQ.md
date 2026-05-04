@@ -1,6 +1,6 @@
 # FAQ
 
-## Is AI-Movie-Player a streaming app?
+## Is AI Movie Player a streaming app?
 
 No. It is for local movie libraries and personal media workflows.
 

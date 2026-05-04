@@ -1,6 +1,6 @@
 # Architecture
 
-AI-Movie-Player is a Rust 2024 desktop application with a layered structure. The goal is to keep UI rendering, domain workflows, external API calls, and persistence easy to reason about independently.
+AI Movie Player is a Rust 2024 desktop application with a layered structure. The goal is to keep UI rendering, domain workflows, external API calls, and persistence easy to reason about independently.
 
 Current runtime baseline:
 

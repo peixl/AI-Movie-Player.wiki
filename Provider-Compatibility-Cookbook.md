@@ -1,10 +1,10 @@
 # Provider Compatibility Cookbook
 
-This page helps users and contributors verify whether an AI provider is compatible with AI-Movie-Player before opening a bug.
+This page helps users and contributors verify whether an AI provider is compatible with AI Movie Player before opening a bug.
 
 ## What the App Sends
 
-AI-Movie-Player expects an OpenAI-compatible base URL. The app appends:
+AI Movie Player expects an OpenAI-compatible base URL. The app appends:
 
 ```text
 /chat/completions
@@ -136,7 +136,7 @@ Start the local server before testing. If the app returns 404, confirm the model
 
 ## Azure and Private Gateways
 
-Native Azure OpenAI endpoints often use deployment-specific paths and API versions. AI-Movie-Player expects a compatibility shape. A gateway should accept the app's OpenAI-style request and translate it if needed.
+Native Azure OpenAI endpoints often use deployment-specific paths and API versions. AI Movie Player expects a compatibility shape. A gateway should accept the app's OpenAI-style request and translate it if needed.
 
 Private gateway checklist:
 

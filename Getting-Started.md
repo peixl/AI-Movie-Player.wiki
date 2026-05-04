@@ -1,6 +1,6 @@
 # Getting Started
 
-This page helps users and developers install, build, run, configure, and verify AI-Movie-Player.
+This page helps users and developers install, build, run, configure, and verify AI Movie Player.
 
 ## Choose a Path
 
@@ -82,7 +82,7 @@ The first run creates local app state and an SQLite database in the platform app
 ## Configure Metadata
 
 1. Create a TMDB API key at https://www.themoviedb.org/settings/api.
-2. Open AI-Movie-Player Settings.
+2. Open AI Movie Player Settings.
 3. Save the TMDB key and language.
 4. Import a small test folder before scanning a large library.
 

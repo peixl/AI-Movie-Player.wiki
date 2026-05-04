@@ -1,6 +1,6 @@
-# AI-Movie-Player Wiki
+# AI Movie Player Wiki
 
-AI-Movie-Player is an AI-native local movie library companion for people who care about cinema, not just files. It combines Rust, egui, SQLite, TMDB metadata, subtitles, system-player launch, poster-wall browsing, and OpenAI-compatible AI workflows in one calm desktop app.
+AI Movie Player is an AI-native local movie library companion for people who care about cinema, not just files. It combines Rust, egui, SQLite, TMDB metadata, subtitles, system-player launch, poster-wall browsing, and OpenAI-compatible AI workflows in one calm desktop app.
 
 This wiki is the long-form knowledge base for users, contributors, maintainers, packagers, translators, testers, and support volunteers. The README is the fast project pitch; the wiki is where implementation facts, setup paths, technical decisions, and troubleshooting guidance stay easy to discover.
 
@@ -43,7 +43,7 @@ This wiki is the long-form knowledge base for users, contributors, maintainers, 
 
 ## Project Goals
 
-AI-Movie-Player is not trying to become a noisy media utility. It aims to be:
+AI Movie Player is not trying to become a noisy media utility. It aims to be:
 
 - Local-first: built around personal movie libraries and user-controlled files.
 - AI-native: AI workflows help with discovery, interpretation, taste, and viewing context.

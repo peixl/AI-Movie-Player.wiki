@@ -28,7 +28,7 @@ Legacy compatibility is intentional:
 
 - If the old `movie-box` project directory exists, the app uses it.
 - If `~/.ai-movie-box` exists, the app uses it.
-- Otherwise it falls back to the preferred AI-Movie-Player data directory.
+- Otherwise it falls back to the preferred AI Movie Player data directory.
 - If platform directory discovery fails, it falls back to `~/.ai-movie-player`.
 
 This keeps existing users from losing previous local data during the product rename.

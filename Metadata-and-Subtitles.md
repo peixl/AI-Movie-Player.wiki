@@ -1,6 +1,6 @@
 # Metadata and Subtitles
 
-This page explains how AI-Movie-Player turns local files into useful movie records.
+This page explains how AI Movie Player turns local files into useful movie records.
 
 ## Filename Parsing
 

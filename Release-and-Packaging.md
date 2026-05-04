@@ -1,6 +1,6 @@
 # Release and Packaging
 
-AI-Movie-Player treats release engineering as part of product quality. CI and release workflows should use the same packaging scripts so that smoke tests prove the real release path.
+AI Movie Player treats release engineering as part of product quality. CI and release workflows should use the same packaging scripts so that smoke tests prove the real release path.
 
 ## Current Release Baseline
 

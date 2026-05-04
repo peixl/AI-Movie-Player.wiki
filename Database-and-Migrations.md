@@ -1,6 +1,6 @@
 # Database and Migrations
 
-AI-Movie-Player uses SQLite for local persistence. This page is for contributors changing schema, queries, search, or storage behavior.
+AI Movie Player uses SQLite for local persistence. This page is for contributors changing schema, queries, search, or storage behavior.
 
 ## Connection Rules
 

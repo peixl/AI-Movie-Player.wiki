@@ -1,6 +1,6 @@
 # Feature Matrix
 
-This page tracks what AI-Movie-Player currently does, what is partial, and what is intentionally future work.
+This page tracks what AI Movie Player currently does, what is partial, and what is intentionally future work.
 
 ## Current Version
 

@@ -1,10 +1,10 @@
 # User Guide
 
-This guide explains the main app workflows from the point of view of someone using AI-Movie-Player with a local movie library.
+This guide explains the main app workflows from the point of view of someone using AI Movie Player with a local movie library.
 
 ## What the App Is Today
 
-AI-Movie-Player is a local movie library companion. It is not a streaming service and it is not yet an embedded video player. The current playback model is reliable system-player launch: from a movie detail page, the app opens the stored local file with the operating system's default player.
+AI Movie Player is a local movie library companion. It is not a streaming service and it is not yet an embedded video player. The current playback model is reliable system-player launch: from a movie detail page, the app opens the stored local file with the operating system's default player.
 
 The app is useful even without AI. AI features are optional and activate only after a compatible provider is configured.
 
