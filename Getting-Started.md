@@ -10,6 +10,8 @@ This page helps users and developers install, build, run, configure, and verify 
 | Build from source | Contributors, packagers, and developers validating changes. |
 | Use the GHCR package | Release verification, container experiments, and package metadata inspection. |
 
+For OS-specific notes, read [[Platform Setup]].
+
 ## Download a Release
 
 The latest stable release is v0.2.1. Download native assets from:
@@ -103,6 +105,8 @@ LM Studio -> http://localhost:1234/v1
 ```
 
 Streaming providers should return SSE-style lines such as `data: {...}` and `data: [DONE]`. See [[AI Provider Setup]] for provider-specific guidance.
+
+If a provider fails inside the app, use [[Provider Compatibility Cookbook]] to test the same endpoint outside the app with a minimal request.
 
 ## Local Quality Gate
 

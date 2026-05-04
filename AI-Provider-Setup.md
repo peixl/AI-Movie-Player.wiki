@@ -19,6 +19,8 @@ data: [DONE]
 
 Providers that expose a different path, query-string API version, deployment-specific route, or non-SSE streaming format may need a compatibility gateway.
 
+For concrete request examples, read [[Provider Compatibility Cookbook]].
+
 ## Configuration Fields
 
 | Field | Meaning | Default |
@@ -114,6 +116,8 @@ Avoid prompts that ask the model to invent production facts, hidden trivia, or u
 | Local provider unreachable | Server not started, wrong port, firewall, or wrong `/v1` compatibility setting. |
 
 See [[Troubleshooting]] for broader support guidance.
+
+When filing provider bugs, include the redacted compatibility checks from [[Provider Compatibility Cookbook]].
 
 ## Privacy Note
 

@@ -94,3 +94,5 @@ The Dockerfile uses a Rust builder stage and a Debian bookworm slim runtime stag
 - Better release screenshots and demo media.
 - More explicit Linux distro dependency notes.
 
+For release-day sequencing, dependency update policy, and wiki maintenance, see [[Maintainer Handbook]].
+

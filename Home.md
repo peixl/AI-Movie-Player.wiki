@@ -21,9 +21,11 @@ This wiki is the long-form knowledge base for users, contributors, maintainers, 
 ## Start Here
 
 - [[Getting Started]] - install, build, run, configure, and verify the app.
+- [[Platform Setup]] - platform-specific notes for Windows, macOS, Linux, and source builds.
 - [[User Guide]] - understand the app's main workflows from library import to AI viewing.
 - [[Feature Matrix]] - current capabilities, boundaries, and roadmap status.
 - [[AI Provider Setup]] - configure OpenAI, Azure OpenAI-compatible gateways, Ollama, LM Studio, or private endpoints.
+- [[Provider Compatibility Cookbook]] - verify OpenAI-compatible providers with concrete request and streaming checks.
 - [[Metadata and Subtitles]] - TMDB, poster cache, filename parsing, subtitle search, and file organization.
 - [[Configuration and Storage]] - settings fields, app data directory behavior, SQLite storage, and migration facts.
 - [[Architecture]] - Rust modules, data flow, async boundaries, and design rules.
@@ -31,7 +33,9 @@ This wiki is the long-form knowledge base for users, contributors, maintainers, 
 - [[Testing and CI]] - local quality gates, GitHub Actions, release checks, and packaging scripts.
 - [[Release and Packaging]] - release assets, GHCR publishing, checksums, and maintainer workflow.
 - [[Troubleshooting]] - practical fixes for build, provider, TMDB, subtitle, and release issues.
+- [[Support Playbook]] - how to triage user reports and keep support safe and reproducible.
 - [[Contributor Onboarding]] - choose a contribution lane and submit useful PRs.
+- [[Maintainer Handbook]] - release, dependency, triage, and wiki maintenance routines.
 - [[Roadmap]] - current product direction and open collaboration areas.
 - [[Security and Privacy]] - local data, API keys, network calls, and responsible disclosure.
 - [[Internationalization and Community]] - documentation, translation, and global contributor support.

@@ -95,3 +95,5 @@ Open an issue with:
 - Redacted logs or screenshots.
 
 Use GitHub Issues: https://github.com/peixl/AI-Movie-Player/issues
+
+For maintainers and support volunteers, [[Support Playbook]] provides a repeatable triage flow.
