@@ -1,12 +1,45 @@
 # Getting Started
 
-This page helps developers build, run, and verify AI-Movie-Player from source.
+This page helps users and developers install, build, run, configure, and verify AI-Movie-Player.
 
-## Prerequisites
+## Choose a Path
 
-- Rust 1.85 or newer.
+| Path | Best for |
+| --- | --- |
+| Download a release | Users who want to try the desktop app quickly. |
+| Build from source | Contributors, packagers, and developers validating changes. |
+| Use the GHCR package | Release verification, container experiments, and package metadata inspection. |
+
+## Download a Release
+
+The latest stable release is v0.2.1. Download native assets from:
+
+https://github.com/peixl/AI-Movie-Player/releases
+
+Current release asset families:
+
+- Windows: `AI-Movie-Player-v0.2.1-windows-x64.zip`
+- macOS: `AI-Movie-Player-v0.2.1-macOS-arm64.tar.gz`
+- Linux: `AI-Movie-Player-v0.2.1-linux-x86_64.tar.gz`
+- Checksums: one `.sha256` file for each package
+
+Verify a checksum before sharing release feedback:
+
+```bash
+sha256sum -c AI-Movie-Player-v0.2.1-linux-x86_64.tar.gz.sha256
+```
+
+On macOS, use:
+
+```bash
+shasum -a 256 -c AI-Movie-Player-v0.2.1-macOS-arm64.tar.gz.sha256
+```
+
+## Prerequisites From Source
+
+- Rust 1.85 or newer, preferably installed with rustup.
 - Git.
-- A platform toolchain for your OS.
+- A platform build toolchain for your OS.
 - Optional: a TMDB API key for metadata enrichment.
 - Optional: an OpenAI-compatible endpoint for AI features.
 
@@ -32,18 +65,34 @@ cd AI-Movie-Player
 cargo run --release
 ```
 
-The first run creates local app state and an SQLite database in the platform app-data directory.
+The first run creates local app state and an SQLite database in the platform app-data directory. The app also preserves compatibility with legacy `movie-box` data directories when they already exist.
+
+## First-Run Checklist
+
+1. Open Settings.
+2. Add a small test library folder before scanning a large library.
+3. Save a TMDB API key if you want metadata and posters.
+4. Save an AI endpoint, API key, model, and temperature if you want AI features.
+5. Import a few known movies with clean filenames.
+6. Open one movie detail page and confirm metadata, poster, file path, and system-player launch.
+7. Try AI Companion only after the provider works outside the app.
 
 ## Configure Metadata
 
 1. Create a TMDB API key at https://www.themoviedb.org/settings/api.
-2. Open AI-Movie-Player settings.
-3. Save the TMDB key.
+2. Open AI-Movie-Player Settings.
+3. Save the TMDB key and language.
 4. Import a small test folder before scanning a large library.
+
+TMDB calls use API v3, including search, details, credits, and poster URLs. When the configured language is not `zh-CN`, the app can also fetch Chinese detail fields for `title_cn` and `overview_cn`.
 
 ## Configure AI
 
-AI is optional. The app supports any OpenAI-compatible chat endpoint.
+AI is optional. The app supports OpenAI-compatible chat endpoints that accept requests at:
+
+```text
+{base_url}/chat/completions
+```
 
 Common endpoints:
 
@@ -53,7 +102,7 @@ Ollama    -> http://localhost:11434/v1
 LM Studio -> http://localhost:1234/v1
 ```
 
-See [[AI Provider Setup]] for provider-specific guidance.
+Streaming providers should return SSE-style lines such as `data: {...}` and `data: [DONE]`. See [[AI Provider Setup]] for provider-specific guidance.
 
 ## Local Quality Gate
 
@@ -74,6 +123,17 @@ bash ./scripts/package-linux.sh
 pwsh ./scripts/package-windows.ps1
 ```
 
+## Quick Smoke Test
+
+After a successful run, verify:
+
+- The app window opens at desktop size and can navigate through the sidebar.
+- Settings save and reload.
+- A movie folder scan detects expected video files.
+- Metadata lookup works when TMDB is configured.
+- AI Companion returns provider output when AI is configured.
+- Movie detail can open a local file with the system default player.
+
 ## First Contribution Ideas
 
 - Improve one wiki page with clearer setup notes for your platform.
@@ -88,6 +148,8 @@ pwsh ./scripts/package-windows.ps1
 | --- | --- | --- |
 | Cargo cannot resolve crates | Network or registry mirror issue | Retry, configure a reachable sparse registry, or use an existing cache. |
 | Linux build fails on GTK symbols | Missing native packages | Install the Linux dependency set above. |
-| AI chat returns provider errors | Endpoint or model mismatch | Verify the base URL, key, model, and provider logs. |
+| AI chat returns provider errors | Endpoint, key, model, or streaming mismatch | Verify the base URL, key, model, and provider logs. |
 | TMDB fields stay empty | Missing API key or failed lookup | Recheck settings and search title/year quality. |
+| macOS app will not open from archive | Local security policy or quarantine | Extract fully, then open from Finder or use local security settings for unsigned apps. |
+| Release checksum fails | File was renamed, modified, or downloaded incompletely | Redownload the package and matching `.sha256` file from the same release. |
 

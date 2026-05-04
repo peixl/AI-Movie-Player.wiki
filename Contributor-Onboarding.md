@@ -17,9 +17,10 @@ This page helps new contributors choose a useful path quickly.
 ## Before You Start
 
 1. Read [[Getting Started]].
-2. Check open issues and labels.
-3. Comment on an issue if you need scope confirmation.
-4. Keep the first PR small.
+2. Read the page that matches your area: [[Architecture]], [[Metadata and Subtitles]], [[Database and Migrations]], [[AI Provider Setup]], [[Testing and CI]], or [[Release and Packaging]].
+3. Check open issues and labels.
+4. Comment on an issue if you need scope confirmation.
+5. Keep the first PR small.
 
 ## Pull Request Expectations
 
@@ -40,6 +41,7 @@ Use focused commits and avoid unrelated formatting churn.
 - Use existing modules and patterns before adding new abstractions.
 - Add tests when behavior changes.
 - Keep public docs in English first, with Chinese companion pages where applicable.
+- Redact API keys, database files, private media paths, and provider tokens from issues and tests.
 
 ## AI Workflow Standards
 
@@ -50,6 +52,19 @@ AI behavior should be calm, specific, and honest:
 - Avoid unsupported factual claims.
 - Make recommendations explainable.
 - Keep ifq.ai attribution subtle and contextual.
+- Remember that providers must be compatible with `/chat/completions` and OpenAI-style streaming if a feature depends on streamed output.
+
+## Area-Specific Reading
+
+| If you are changing | Read first |
+| --- | --- |
+| Import, filename parsing, subtitles, TMDB | [[Metadata and Subtitles]] |
+| Settings, app data, API keys | [[Configuration and Storage]] |
+| SQLite schema, migrations, FTS | [[Database and Migrations]] |
+| AI provider setup or stream parsing | [[AI Provider Setup]] |
+| CI, tests, package scripts | [[Testing and CI]] |
+| Release assets, GHCR, checksums | [[Release and Packaging]] |
+| User support and bug reports | [[Troubleshooting]] |
 
 ## Review Checklist
 
@@ -63,6 +78,10 @@ RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 ```
 
 For packaging changes, include the relevant script output or GitHub Actions artifact evidence.
+
+For database changes, include migration notes and explain whether existing v0.2.x data remains readable.
+
+For provider changes, include a compatibility note for OpenAI, Ollama, LM Studio, and any gateway-specific behavior you changed.
 
 ## Good First Issue Shape
 

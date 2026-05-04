@@ -17,6 +17,8 @@ Recommended pattern:
 
 Wiki pages should stay clear and stable in English first. Translated wiki pages can be added when there is enough maintainer capacity to keep them current.
 
+For global developer support, prefer adding concrete examples to the English wiki first, then translating stable guidance. Good translation candidates include [[Getting Started]], [[AI Provider Setup]], [[Troubleshooting]], and [[Release and Packaging]].
+
 ## UI Copy
 
 User-facing copy should be:
@@ -35,6 +37,19 @@ User-facing copy should be:
 - Add examples for non-English movie filenames.
 - Review AI prompt behavior for cultural or language assumptions.
 - Help translate release notes and setup guides.
+- Verify release assets and checksums from your operating system.
+- Add provider-specific notes for local gateways that expose OpenAI-compatible APIs.
+- Improve troubleshooting examples with redacted real-world errors.
+
+## Support Quality Rules
+
+Good support should be reproducible, private-data-safe, and globally understandable:
+
+- Include OS, architecture, app version, and install path.
+- Include exact commands or UI steps.
+- Redact API keys and private media paths.
+- Prefer short error excerpts over full private logs.
+- Clarify whether the issue is source build, release asset, TMDB, AI, subtitle, import, or packaging related.
 
 ## Issue Labels to Watch
 
@@ -50,4 +65,6 @@ User-facing copy should be:
 ## Community Tone
 
 The project should be friendly without being noisy. Prefer clear technical context, reproducible examples, and small focused improvements.
+
+When in doubt, make the next contributor's first hour easier.
 
