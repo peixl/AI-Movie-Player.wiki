@@ -49,11 +49,16 @@ Contributors should:
 - Never log secrets.
 - Never include keys in screenshots, fixtures, tests, or sample databases.
 - Keep provider errors useful without exposing tokens.
-- Add tests using fake placeholder tokens only.
+- Add tests using placeholders, environment variables, or runtime-constructed dummy values only.
+- Scan changes for real provider endpoints, model names, API tokens, and local media paths before committing.
 
 ## AI Provider Data
 
-When AI features are used, selected movie context and prompt text are sent to the configured AI provider. This can include title, year, director, overview, genres, cast, ratings, watchlist context, and user prompt text.
+When AI features are used, selected movie context and prompt text are sent to the configured AI provider. This can include title, year, director, overview, genres, cast, ratings, watchlist context, privacy-safe local media traits, and user prompt text.
+
+AI Movie Player should use local media details as grounding signals without exposing more than needed. Prompt context may include a local filename, detected resolution, source, codec, language, and approximate file size, but should not include full local directory paths or provider credentials.
+
+The AI HTTP client also redacts common API-key and Bearer-token patterns from provider error bodies before presenting them to users. This is a last line of defense, not permission to paste secrets into tests, logs, or bug reports.
 
 AI provider responses should be treated as untrusted text. Do not execute model output as commands.
 
@@ -95,6 +100,7 @@ Include:
 - Avoid shelling out with untrusted input.
 - Validate archive and path handling in packaging scripts.
 - Treat AI provider responses as untrusted text.
+- Keep live AI smoke-test values in local environment variables only.
 - Keep dependency upgrades visible through Dependabot, dependency review, and CI.
 - Do not ask users for raw databases, private media paths, or unredacted provider errors in public issues.
 

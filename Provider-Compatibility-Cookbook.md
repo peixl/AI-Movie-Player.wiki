@@ -14,8 +14,12 @@ The request uses:
 
 - Bearer token authorization.
 - JSON content type.
+- `Accept: application/json` for non-streaming calls.
+- `Accept: text/event-stream, application/json` for streaming calls.
 - `model`, `messages`, `temperature`, and `max_tokens` fields.
 - Optional `stream: true` for streaming UI output.
+
+For streaming calls, SSE `data:` chunks are preferred. If a provider returns a normal OpenAI-compatible JSON chat response even when `stream: true` is set, the app can now use that response as a fallback.
 
 ## Redaction Rules
 
@@ -25,6 +29,7 @@ When sharing test output:
 - Remove private gateway hostnames if needed.
 - Keep HTTP status codes and provider error names.
 - Keep model names unless they reveal private infrastructure.
+- Never paste real provider tokens, private gateway hostnames, or local media paths into public issues.
 
 ## Minimal Non-Streaming Check
 
@@ -88,6 +93,26 @@ data: [DONE]
 
 If the provider streams a different format, non-streaming AI calls may work while AI Companion streaming behaves incorrectly.
 
+## In-App Live Smoke Test
+
+After curl checks pass, maintainers can run the repository's ignored live smoke test. It exercises the same Rust AI client used by the app and keeps provider values out of source control:
+
+```bash
+AI_MOVIE_PLAYER_LIVE_ENDPOINT="https://example.com/v1" \
+AI_MOVIE_PLAYER_LIVE_API_KEY="your-api-key" \
+AI_MOVIE_PLAYER_LIVE_MODEL="your-model" \
+AI_MOVIE_PLAYER_LIVE_VIDEO_PATH="/path/to/movie.mp4" \
+cargo test --test ai_live -- --ignored --nocapture
+```
+
+Expected result:
+
+- The test compiles and runs locally.
+- The provider returns non-empty text through the app's streaming path or JSON fallback.
+- The output does not include the full local parent directory path.
+
+Do not run this test in public CI with real credentials unless the repository has a reviewed secrets policy and redacted logs.
+
 ## OpenAI
 
 Use:
@@ -145,6 +170,7 @@ Private gateway checklist:
 - Does it accept `model`?
 - Does it support `stream: true` with SSE `data:` lines?
 - Are error bodies safe to show users after redaction?
+- Does the provider return SSE chunks, or does it return a full JSON response that the app can accept as fallback?
 
 ## What to Include in a Provider Bug
 

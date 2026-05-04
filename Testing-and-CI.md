@@ -16,6 +16,25 @@ cargo build --release --locked
 
 If your environment cannot reach crates.io, mention that limitation in the PR and include whatever local diagnostics you could run.
 
+## Live AI Smoke Test
+
+The repository includes an ignored live test for OpenAI-compatible providers. It is intended for maintainers and contributors who need to verify a real provider without committing any local provider values:
+
+```bash
+AI_MOVIE_PLAYER_LIVE_ENDPOINT="https://example.com/v1" \
+AI_MOVIE_PLAYER_LIVE_API_KEY="your-api-key" \
+AI_MOVIE_PLAYER_LIVE_MODEL="your-model" \
+AI_MOVIE_PLAYER_LIVE_VIDEO_PATH="/path/to/movie.mp4" \
+cargo test --test ai_live -- --ignored --nocapture
+```
+
+Rules for this test:
+
+- Keep endpoint, token, model, and media path values in your local shell only.
+- Do not add real provider values to source files, wiki pages, CI variables, issue comments, or screenshots.
+- The test builds a movie prompt from the local video file while sending only privacy-safe metadata such as the filename, approximate size, and detected media traits.
+- The test checks that the provider can complete a streaming chat request and that the model output does not echo the full local parent path.
+
 ## Test Placement
 
 Put tests close to the behavior they protect:
@@ -27,6 +46,7 @@ Put tests close to the behavior they protect:
 | Database and migrations | `src/db/` |
 | Settings load behavior | `src/config/settings.rs` |
 | AI stream parsing | `src/api/ai.rs` |
+| Live provider smoke tests | `tests/ai_live.rs` with `#[ignore]` and environment variables |
 | API boundary behavior | `src/api/` |
 
 Use temporary directories for filesystem and database tests. Do not rely on a contributor's real library.
@@ -93,6 +113,7 @@ Add or update tests when a PR changes:
 - File rename or move safety.
 - Database schema, query behavior, or settings serialization.
 - AI stream parsing or prompt context construction.
+- Live provider compatibility checks or redaction behavior.
 - TMDB response mapping.
 - Subtitle language mapping or archive handling.
 - Any behavior that previously failed in a reported bug.
@@ -107,5 +128,7 @@ Validation:
 - cargo clippy --all-targets --locked -- -D warnings
 - cargo test --locked
 ```
+
+If you run the live AI smoke test, report only that it passed or failed and redact the provider identity if needed. Never paste real endpoint, token, model, or local media path values into a PR.
 
 For packaging changes, include local script output or link to GitHub Actions artifacts.

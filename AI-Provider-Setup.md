@@ -17,6 +17,8 @@ data: {"choices":[{"delta":{"content":"..."}}]}
 data: [DONE]
 ```
 
+If a provider ignores `stream: true` and returns a normal OpenAI-compatible JSON chat response, the app can now fall back to that response instead of treating it as an empty stream. SSE remains the preferred format for the best streaming UI.
+
 Providers that expose a different path, query-string API version, deployment-specific route, or non-SSE streaming format may need a compatibility gateway.
 
 For concrete request examples, read [[Provider Compatibility Cookbook]].
@@ -85,6 +87,8 @@ For private gateways, confirm:
 - Streaming responses use OpenAI-style SSE chunks.
 - Error bodies do not leak secrets.
 
+The app redacts common API-key and Bearer-token patterns from provider error bodies before surfacing them, but gateways should still avoid returning secrets in errors.
+
 ## AI Workflows
 
 AI features include:
@@ -99,8 +103,11 @@ AI features include:
 AI workflows should be grounded in the movie context the app actually has:
 
 - Title, year, director, genre, overview, cast, rating, runtime, and watchlist state.
-- Library context for taste-aware recommendations.
+- Privacy-safe local media traits such as filename, file size, resolution, source, codec, and language when available.
+- Aggregated library signals for taste-aware recommendations, including dominant genres, frequent directors, resolutions, sources, and codecs.
 - Clear uncertainty when metadata is missing.
+
+Full local file paths, provider tokens, and private gateway credentials should never be included in prompt examples, fixtures, logs, screenshots, or public issues.
 
 Avoid prompts that ask the model to invent production facts, hidden trivia, or unavailable personal preferences.
 
@@ -118,6 +125,20 @@ Avoid prompts that ask the model to invent production facts, hidden trivia, or u
 See [[Troubleshooting]] for broader support guidance.
 
 When filing provider bugs, include the redacted compatibility checks from [[Provider Compatibility Cookbook]].
+
+## Safe Live Smoke Test
+
+For maintainers and advanced contributors, the repository includes an ignored live test that reads provider settings from environment variables only:
+
+```bash
+AI_MOVIE_PLAYER_LIVE_ENDPOINT="https://example.com/v1" \
+AI_MOVIE_PLAYER_LIVE_API_KEY="your-api-key" \
+AI_MOVIE_PLAYER_LIVE_MODEL="your-model" \
+AI_MOVIE_PLAYER_LIVE_VIDEO_PATH="/path/to/movie.mp4" \
+cargo test --test ai_live -- --ignored --nocapture
+```
+
+Use real values only in your local shell. Do not paste them into source files, wiki pages, issue comments, CI logs, or screenshots.
 
 ## Privacy Note
 
