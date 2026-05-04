@@ -79,6 +79,21 @@ The first run creates local app state and an SQLite database in the platform app
 6. Open one movie detail page and confirm metadata, poster, file path, and system-player launch.
 7. Try AI Companion only after the provider works outside the app.
 
+## Quick Demo Path
+
+Use this path when you want to evaluate the product quickly or capture screenshots for the repository:
+
+1. Create a small folder with one or two cleanly named files, such as `Dune (2021).mkv` or `Inception (2010).mp4`.
+2. Add a TMDB API key in Settings so metadata, posters, cast, runtime, and summaries can populate.
+3. Import the folder and open the poster wall.
+4. Select one movie and inspect the detail page.
+5. Confirm the Open action launches the local file through the system default player.
+6. Configure an OpenAI-compatible provider if you want AI workflows.
+7. Ask AI Companion for a spoiler-light pre-watch briefing.
+8. Use Double Feature Pairing to generate a second-film suggestion tied to the selected movie.
+
+For public demos, avoid showing private paths, real API keys, or personal watchlist notes.
+
 ## Configure Metadata
 
 1. Create a TMDB API key at https://www.themoviedb.org/settings/api.
@@ -145,6 +160,7 @@ After a successful run, verify:
 - Improve an AI prompt so it is more grounded in available movie fields.
 - Validate packaging on a platform that is not the maintainer's primary machine.
 - Translate or review user-facing documentation.
+- Pick a scoped task from [[Starter Issues]].
 
 ## Common Local Problems
 

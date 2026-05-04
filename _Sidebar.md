@@ -16,6 +16,7 @@
 - [[Troubleshooting]]
 - [[Support Playbook]]
 - [[Contributor Onboarding]]
+- [[Starter Issues]]
 - [[Maintainer Handbook]]
 - [[Roadmap]]
 - [[Security and Privacy]]

@@ -59,8 +59,21 @@ Normal release path:
 3. Create a version tag such as `v0.2.1`.
 4. Let GitHub Actions build Windows, macOS, and Linux packages.
 5. Publish GitHub Release assets and checksums from workflow artifacts.
+6. Replace generated release notes with the maintained product-facing release body when needed.
+7. Attach screenshots or demo media when they are available.
 
 The release publisher marks alpha, beta, and rc tags as prereleases.
+
+## Release Page Quality Bar
+
+A release page should help a desktop user decide whether to download without reading the whole repository:
+
+- One-sentence product boundary: local movie library companion with system-player launch, not an embedded playback engine yet.
+- User-facing highlights first.
+- Platform assets and matching `.sha256` files clearly listed.
+- Upgrade notes for app data, AI providers, and known limitations.
+- Screenshots or demo media once available.
+- Feedback links to Issues and Discussions.
 
 ## GHCR Package
 
@@ -93,6 +106,7 @@ The Dockerfile uses a Rust builder stage and a Debian bookworm slim runtime stag
 - x86_64 macOS release asset if the project decides to support Intel macOS packaging.
 - Better release screenshots and demo media.
 - More explicit Linux distro dependency notes.
+- Seed release-related `good first issue` tasks from [[Starter Issues]].
 
 For release-day sequencing, dependency update policy, and wiki maintenance, see [[Maintainer Handbook]].
 

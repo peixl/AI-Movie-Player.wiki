@@ -22,7 +22,18 @@ Focus: make it easier for global developers to try, verify, and improve the app.
 - Add real screenshots and a short demo clip to the repository and releases.
 - Keep CI strict but contributor-friendly.
 - Label good first issues and help wanted issues clearly.
+- Keep [[Starter Issues]] populated with small tasks that map to this roadmap.
 - Improve release artifact descriptions and checksum instructions.
+
+## Public Proof and Trust Signals
+
+Focus: make the repository feel safe to try and worth sharing.
+
+- Keep release notes polished with user-facing highlights, not only generated PR lists.
+- Add screenshots to README, release pages, and social preview surfaces.
+- Add a quick demo path that shows import, TMDB metadata, system-player launch, AI briefing, and double-feature pairing.
+- Collect real platform smoke notes from Windows, macOS, and Linux users.
+- Convert repeated questions into wiki updates and starter issues.
 
 ## Product: Better Local Movie Intelligence
 

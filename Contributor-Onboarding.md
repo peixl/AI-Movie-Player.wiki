@@ -18,7 +18,7 @@ This page helps new contributors choose a useful path quickly.
 
 1. Read [[Getting Started]].
 2. Read the page that matches your area: [[Architecture]], [[Metadata and Subtitles]], [[Database and Migrations]], [[AI Provider Setup]], [[Testing and CI]], or [[Release and Packaging]].
-3. Check open issues and labels.
+3. Check [[Starter Issues]] and open GitHub issues with `good first issue` or `help wanted` labels.
 4. Comment on an issue if you need scope confirmation.
 5. Keep the first PR small.
 
@@ -92,4 +92,6 @@ A good first issue should:
 - Include a verification command.
 - Avoid requiring provider secrets.
 - Avoid broad UI redesign or architecture changes.
+
+Maintainers seed these from [[Starter Issues]] so the issue list stays connected to the roadmap and current trust gaps.
 

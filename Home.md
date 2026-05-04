@@ -35,6 +35,7 @@ This wiki is the long-form knowledge base for users, contributors, maintainers, 
 - [[Troubleshooting]] - practical fixes for build, provider, TMDB, subtitle, and release issues.
 - [[Support Playbook]] - how to triage user reports and keep support safe and reproducible.
 - [[Contributor Onboarding]] - choose a contribution lane and submit useful PRs.
+- [[Starter Issues]] - seed `good first issue` and `help wanted` tasks from the roadmap.
 - [[Maintainer Handbook]] - release, dependency, triage, and wiki maintenance routines.
 - [[Roadmap]] - current product direction and open collaboration areas.
 - [[Security and Privacy]] - local data, API keys, network calls, and responsible disclosure.
@@ -66,6 +67,16 @@ AI Movie Player is not trying to become a noisy media utility. It aims to be:
 | Subtitles | Active | Searches OpenSubtitles today; Chinese subtitle sources are documented as future work. |
 | Poster wall | Active | Sortable and searchable poster browsing with local texture/cache support. |
 | Packaging | Active | CI verifies package smoke builds on Windows, macOS, and Linux. |
+
+## Community Readiness
+
+The v0.2.1 release fixes the largest trial barrier by publishing Windows, macOS, and Linux assets with checksums. The remaining public trust work is mostly presentation and contribution flow:
+
+- Add real screenshots and a short demo clip to README, releases, and social preview surfaces.
+- Keep release notes product-oriented instead of relying only on auto-generated PR lists.
+- Maintain visible starter issues so new contributors can find scoped work.
+- Collect platform smoke feedback from real users on Windows, macOS, and Linux.
+- Turn repeated setup questions into wiki updates.
 
 ## Contribution Philosophy
 

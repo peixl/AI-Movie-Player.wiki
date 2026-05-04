@@ -73,7 +73,9 @@ After tagging:
 - Confirm GitHub Release assets exist for Windows, macOS, and Linux.
 - Confirm each asset has a `.sha256` file.
 - Confirm GHCR package was published for the tag.
-- Add release notes and screenshots when available.
+- Replace generated release notes with product-facing release copy when needed.
+- Add screenshots and demo media when available.
+- Create or refresh starter issues from [[Starter Issues]].
 - Update wiki pages if release behavior changed.
 
 ## Wiki Maintenance
@@ -106,6 +108,8 @@ When main project behavior changes, update the smallest relevant wiki page inste
 3. Ask for the minimal missing reproduction details.
 4. Link the relevant wiki page.
 5. Convert repeated issue answers into wiki improvements.
+
+For first-time contributors, prefer tasks from [[Starter Issues]] and keep acceptance criteria small enough to validate locally.
 
 Security reports should move to the responsible disclosure path in [[Security and Privacy]].
 

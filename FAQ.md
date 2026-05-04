@@ -50,7 +50,7 @@ If the idea involves provider compatibility, include the provider, endpoint shap
 
 Yes. Useful non-Rust contributions include documentation, platform testing, issue triage, screenshots, translation, release verification, and AI workflow design.
 
-Good starting pages are [[User Guide]], [[Troubleshooting]], [[Internationalization and Community]], and [[Contributor Onboarding]].
+Good starting pages are [[User Guide]], [[Troubleshooting]], [[Internationalization and Community]], [[Contributor Onboarding]], and [[Starter Issues]].
 
 ## What should I run before opening a PR?
 

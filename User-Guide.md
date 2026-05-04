@@ -69,6 +69,19 @@ The app also exposes guided AI viewing workflows:
 - Post-watch recap: meaning, structure, and memorable choices after viewing.
 - Double-feature pairing: a second film that deepens the first instead of merely resembling it.
 
+## AI Grounding Examples
+
+AI workflows should use the context already visible in the app. Good output explains what it knows, what it is inferring, and what is missing.
+
+| Workflow | Context available | Example prompt | Good output avoids |
+| --- | --- | --- | --- |
+| AI Companion | Selected movie title, year, director, genres, overview, cast, rating, and chat history. | `Give me a spoiler-light pre-watch briefing.` | Invented production trivia or spoilers the user did not ask for. |
+| AI Review | Movie detail fields and the user's question. | `Is this a good late-night watch?` | Generic praise with no tie to the selected film. |
+| AI Taste Engine | Library titles, genres, watchlist state, ratings, and visible metadata. | `What should I watch next from my library?` | Recommendations that ignore the local library. |
+| Double Feature | Selected movie plus library/taste context when available. | `Pair this with a film that changes how I read it.` | Lazy same-genre pairing without a reasoned connection. |
+
+If metadata is thin, the AI should say so and keep the answer modest.
+
 ## AI Taste Engine
 
 AI Taste Engine uses the local library as context for recommendations and taste-profile style output. Results become better when the library has enough metadata and watchlist context.
